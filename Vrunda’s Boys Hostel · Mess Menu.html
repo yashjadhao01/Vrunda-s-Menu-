@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Vrunda’s Boys Hostel · Mess Menu</title>
+<style>
+:root{--bg1:#1a0b3d;--bg2:#0b1f4a;--card:rgba(255,255,255,.1);--bd:rgba(255,255,255,.2);--tx:#fff;--mu:rgba(255,255,255,.72);--inp:rgba(0,0,0,.3);
+--c0:#ff9a3c;--c1:#ff4d8d;--c2:#35d6ff;--c3:#a56bff;--c4:#3be58a;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:light){:root:not([data-theme="dark"]){--bg1:#ffe3f1;--bg2:#d7ecff;--card:rgba(255,255,255,.7);--bd:rgba(0,0,0,.08);--tx:#25124a;--mu:rgba(37,18,74,.7);--inp:rgba(255,255,255,.9)}}
+:root[data-theme="light"]{--bg1:#ffe3f1;--bg2:#d7ecff;--card:rgba(255,255,255,.7);--bd:rgba(0,0,0,.08);--tx:#25124a;--mu:rgba(37,18,74,.7);--inp:rgba(255,255,255,.9)}
+*{box-sizing:border-box}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;min-height:100vh;font-family:"Poppins",system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--tx);background:linear-gradient(135deg,var(--bg1),var(--bg2));background-attachment:fixed;overflow-x:hidden}
+.blob{position:fixed;border-radius:50%;filter:blur(70px);opacity:.55;z-index:0;animation:float 14s ease-in-out infinite;pointer-events:none}
+.b1{width:340px;height:340px;background:var(--c1);top:-80px;left:-80px}
+.b2{width:300px;height:300px;background:var(--c2);bottom:-60px;right:-60px;animation-delay:-5s}
+.b3{width:240px;height:240px;background:var(--c0);top:45%;left:55%;animation-delay:-9s}
+@keyframes float{50%{transform:translate(40px,-50px) scale(1.15)}}
+main{position:relative;z-index:1;max-width:980px;margin:0 auto;padding:18px 16px 40px}
+header{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;animation:down .7s both}
+h1{margin:0;font-size:clamp(1.3rem,4.5vw,2rem);font-weight:800;background:linear-gradient(90deg,var(--c0),var(--c1),var(--c3),var(--c2));background-size:250%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:shine 6s linear infinite}
+@keyframes shine{to{background-position:250% 0}}
+@keyframes down{from{opacity:0;transform:translateY(-20px)}}
+@keyframes up{from{opacity:0;transform:translateY(26px) scale(.96)}}
+.sub{color:var(--mu);font-size:.85rem;margin-top:2px}
+.clock{font-variant-numeric:tabular-nums;font-weight:700;padding:8px 14px;border-radius:99px;background:var(--card);border:1px solid var(--bd);backdrop-filter:blur(12px)}
+.glass{background:var(--card);border:1px solid var(--bd);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-radius:22px}
+.hero{margin-top:18px;padding:22px;position:relative;overflow:hidden;animation:up .7s .1s both}
+.hero::before{content:"";position:absolute;inset:-2px;border-radius:inherit;background:conic-gradient(from 0deg,var(--c0),var(--c1),var(--c3),var(--c2),var(--c4),var(--c0));opacity:.28;animation:spin 8s linear infinite;z-index:-1}
+@keyframes spin{to{transform:rotate(360deg)}}
+.hero .tag{display:inline-block;font-size:.75rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;padding:4px 12px;border-radius:99px;background:linear-gradient(90deg,var(--c1),var(--c0));color:#fff}
+.hero h2{margin:10px 0 2px;font-size:1.5rem}
+.big{font-size:clamp(2.2rem,10vw,4rem);font-weight:800;font-variant-numeric:tabular-nums;line-height:1.1;margin:8px 0}
+.big small{font-size:.35em;font-weight:600;color:var(--mu)}
+.bar{height:10px;border-radius:9px;background:rgba(255,255,255,.18);overflow:hidden;margin-top:10px}
+.bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--c4),var(--c2),var(--c3));border-radius:9px;transition:width 1s linear}
+.dish{color:var(--mu);margin:8px 0 0}
+.tabs{display:flex;gap:8px;overflow-x:auto;padding:18px 2px 8px;scrollbar-width:none;animation:up .7s .2s both}
+.tab{flex:0 0 auto;border:1px solid var(--bd);background:var(--card);color:var(--tx);font:inherit;font-weight:600;padding:9px 16px;border-radius:99px;cursor:pointer;transition:transform .2s,background .3s}
+.tab:hover{transform:translateY(-3px)}
+.tab.on{background:linear-gradient(90deg,var(--c3),var(--c1));color:#fff;border-color:transparent;box-shadow:0 6px 20px rgba(255,77,141,.4)}
+.tab.today::after{content:" •";color:var(--c0)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px;margin-top:8px}
+.meal{padding:18px;position:relative;overflow:hidden;animation:up .6s both;transition:transform .25s}
+.meal:hover{transform:translateY(-6px) rotate(-.4deg)}
+.meal::before{content:"";position:absolute;left:0;top:0;right:0;height:6px;background:var(--g)}
+.meal .em{font-size:2rem;display:inline-block;animation:bob 3s ease-in-out infinite}
+@keyframes bob{50%{transform:translateY(-6px) rotate(8deg)}}
+.meal h3{margin:6px 0 0;font-size:1.1rem}
+.time{font-size:.8rem;color:var(--mu);margin-bottom:8px}
+.items{margin:8px 0 12px;line-height:1.5;min-height:2.6em}
+.chip{display:inline-block;font-size:.78rem;font-weight:700;padding:5px 11px;border-radius:99px;background:var(--g);color:#fff;font-variant-numeric:tabular-nums}
+.meal.live{box-shadow:0 0 0 2px var(--c4),0 0 30px rgba(59,229,138,.45);animation:up .6s both,pulse 2s ease-in-out infinite}
+@keyframes pulse{50%{box-shadow:0 0 0 3px var(--c4),0 0 44px rgba(59,229,138,.7)}}
+.row{display:flex;gap:10px;margin-top:20px;flex-wrap:wrap;align-items:center}
+button.act{font:inherit;font-weight:700;border:0;color:#fff;padding:11px 20px;border-radius:99px;cursor:pointer;background:linear-gradient(90deg,var(--c0),var(--c1));box-shadow:0 8px 22px rgba(255,77,141,.35);transition:transform .2s}
+button.act:hover{transform:scale(1.06)}
+button.ghost{background:var(--card);color:var(--tx);box-shadow:none;border:1px solid var(--bd)}
+textarea,input[type=time]{width:100%;font:inherit;color:var(--tx);background:var(--inp);border:1px solid var(--bd);border-radius:12px;padding:8px}
+textarea{resize:vertical;min-height:64px}
+.ed{padding:18px;margin-top:16px;animation:up .5s both}
+.ed h3{margin:0 0 10px}
+.tg{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
+.tg label{font-size:.8rem;color:var(--mu)}
+.note{font-size:.8rem;color:var(--mu);margin-top:14px;text-align:center}
+.toast{position:fixed;left:50%;bottom:calc(20px + env(safe-area-inset-bottom,0px));transform:translate(-50%,40px);opacity:0;background:var(--c4);color:#06260f;font-weight:700;padding:10px 20px;border-radius:99px;transition:.4s;z-index:5}
+.toast.show{transform:translate(-50%,0);opacity:1}
+@media (prefers-reduced-motion:reduce){*{animation:none!important}}
+</style>
+</head>
+<body>
+<div class="blob b1"></div><div class="blob b2"></div><div class="blob b3"></div>
+<main>
+<header>
+ <div><h1>Vrunda’s Boys Hostel</h1><div class="sub">Mess Menu · Fresh every day</div></div>
+ <div class="clock" id="clock">--:--:--</div>
+</header>
+<section class="hero glass" id="hero"></section>
+<nav class="tabs" id="tabs"></nav>
+<section class="grid" id="grid"></section>
+<div id="edit"></div>
+<div class="row" id="ownerRow"></div>
+<p class="note">Mess timings are by order of the hostel management.</p>
+</main>
+<div class="toast" id="toast"></div>
+<script>
+var DAYS=["Monday","Tuesday","Wednesday","Thursday","Friday","Saturday","Sunday"];
+var MEALS=[
+{k:"b",n:"Breakfast",e:"🥞",g:"linear-gradient(90deg,#ff9a3c,#ffcf3c)"},
+{k:"l",n:"Lunch",e:"🍛",g:"linear-gradient(90deg,#ff4d8d,#ff8a5c)"},
+{k:"t",n:"Tea",e:"☕",g:"linear-gradient(90deg,#3be58a,#35d6ff)"},
+{k:"d",n:"Dinner",e:"🍽️",g:"linear-gradient(90deg,#a56bff,#5c7cff)"}];
+var DEF_TIMES={b:[420,540],l:[720,870],t:[960,1080],d:[1140,1260]};
+var DEF_DAYS={
+Monday:["Shabudana Khichadi + Dahi","Dal Methi + Rajma Sabji + Dal + Jeera Rice + Papad + Chapati","Alo Matar Rassa + Dal + Rice + Chapati + Salad"],
+Tuesday:["Upama / Dhokla","Aakha Masur + Dodka Sabji + Pulao + Kadhi + Chapati","Patta Kobi + Dal + Rice + Chapati + Aachar"],
+Wednesday:["Idli + Sambar","Bhendi Masala + Soyabin Sabji + Dal + Rice + Chapati + Salad","Pav Bhaji + Masala Rice + Sweet"],
+Thursday:["Pohe + Shev","Besan + Kala Chana Sabji + Dal Tadka + Jeera Rice + Chapati + Aachar","Mix Veg + Chapati + Dal Fry + Rice + Salad"],
+Friday:["Misal Pav","Tomato Chatani + Green Peas Masala + Dal Rice + Chapati + Aachar","Chole Masala + Dal Khichadi + Khadi + Chapati + Papad"],
+Saturday:["Medu Wada + Sambar + Chatani","Shev Bhaji + Dry Aloo Sabji + Masala Rice + Chapati + Papad","Chinese"],
+Sunday:["Bread Butter Jam","Dal Bati + Pulao + Sweet","Veg Biryani + Raita"]};
+var data={days:JSON.parse(JSON.stringify(DEF_DAYS)),times:JSON.parse(JSON.stringify(DEF_TIMES))};
+var sel=(new Date().getDay()+6)%7, isOwner=false, editing=false, docRef=null;
+var $=function(i){return document.getElementById(i)};
+function el(t,c,x){var e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e}
+function hm(m){var h=Math.floor(m/60),mm=m%60,s=h>=12?"pm":"am";h=h%12||12;return h+"."+(mm<10?"0":"")+mm+" "+s}
+function dur(s){s=Math.max(0,Math.floor(s));var h=Math.floor(s/3600),m=Math.floor(s%3600/60),x=s%60,p=function(n){return n<10?"0"+n:""+n};return (h?h+":":"")+p(m)+":"+p(x)}
+function menuText(di,k){if(k==="t")return "Tea & snacks time";var a=data.days[DAYS[di]];return (a&&a[k==="b"?0:k==="l"?1:2])||"—"}
+
+function status(k,now){var t=data.times[k],ns=now.getHours()*3600+now.getMinutes()*60+now.getSeconds(),s=t[0]*60,e=t[1]*60;
+ if(ns>=s&&ns<e)return{st:"live",left:e-ns,pct:(ns-s)/(e-s)*100};
+ if(ns<s)return{st:"soon",left:s-ns};
+ return{st:"done",left:86400-ns+s}}
+
+function build(){
+ var tabs=$("tabs");tabs.textContent="";var td=(new Date().getDay()+6)%7;
+ DAYS.forEach(function(d,i){var b=el("button","tab"+(i===sel?" on":"")+(i===td?" today":""),d.slice(0,3));b.onclick=function(){sel=i;build();tick()};tabs.appendChild(b)});
+ var g=$("grid");g.textContent="";
+ MEALS.forEach(function(m,i){var c=el("div","meal glass");c.id="m_"+m.k;c.style.setProperty("--g",m.g);c.style.animationDelay=i*.09+"s";
+  c.appendChild(el("span","em",m.e));c.appendChild(el("h3","",m.n));
+  c.appendChild(el("div","time",hm(data.times[m.k][0])+" – "+hm(data.times[m.k][1])));
+  c.appendChild(el("div","items",menuText(sel,m.k)));
+  var ch=el("span","chip","");ch.id="c_"+m.k;c.appendChild(ch);g.appendChild(c)});
+ drawEdit();drawOwner()}
+
+function tick(){
+ var now=new Date(),td=(now.getDay()+6)%7;
+ $("clock").textContent=now.toLocaleTimeString([],{hour:"2-digit",minute:"2-digit",second:"2-digit"});
+ var best=null;
+ MEALS.forEach(function(m){var s=status(m.k,now);
+  var c=$("c_"+m.k),card=$("m_"+m.k);if(!c)return;
+  var today=sel===td;
+  card.classList.toggle("live",today&&s.st==="live");
+  c.textContent=!today?"Menu for "+DAYS[sel]:s.st==="live"?"Ends in "+dur(s.left):s.st==="soon"?"Starts in "+dur(s.left):"Next "+m.n.toLowerCase()+" in "+dur(s.left);
+  if(s.st==="live"&&!(best&&best.s.st==="live"))best={m:m,s:s};
+  else if(!best||(best.s.st!=="live"&&s.left<best.s.left))best={m:m,s:s}});
+ var h=$("hero");h.textContent="";
+ if(!best)return;var m=best.m,s=best.s;
+ var tomorrow=s.st==="done";
+ var di=tomorrow?(td+1)%7:td;
+ h.appendChild(el("span","tag",s.st==="live"?"● Serving now":"Up next"));
+ h.appendChild(el("h2","",m.e+" "+m.n+(tomorrow?" (tomorrow)":"")));
+ var big=el("div","big",dur(s.left));big.appendChild(el("small","",s.st==="live"?"  left to eat":"  to start"));h.appendChild(big);
+ h.appendChild(el("p","dish",menuText(di,m.k)));
+ if(s.st==="live"){var b=el("div","bar"),i=el("i");i.style.width=s.pct+"%";b.appendChild(i);h.appendChild(b)}}
+
+function toast(t){var x=$("toast");x.textContent=t;x.classList.add("show");setTimeout(function(){x.classList.remove("show")},2600)}
+function drawOwner(){var r=$("ownerRow");r.textContent="";
+ if(!isOwner)return;
+ var b=el("button","act",editing?"✕ Close editor":"✏️ Update menu & timings");
+ b.onclick=function(){editing=!editing;build()};r.appendChild(b)}
+
+function drawEdit(){var w=$("edit");w.textContent="";if(!isOwner||!editing)return;
+ var p=el("div","ed glass");p.appendChild(el("h3","","Edit "+DAYS[sel]));
+ var ta={};
+ [["b","Breakfast"],["l","Lunch"],["d","Dinner"]].forEach(function(x){
+  var lab=el("label","",x[1]);lab.style.display="block";lab.style.margin="8px 0 4px";
+  var t=document.createElement("textarea");t.value=menuText(sel,x[0]);ta[x[0]]=t;p.appendChild(lab);p.appendChild(t)});
+ p.appendChild(el("h3","","Timings (all days)")).style.marginTop="18px";
+ var tg=el("div","tg"),ti={};
+ MEALS.forEach(function(m){["0","1"].forEach(function(j){
+  var d=el("div"),l=el("label","",m.n+(j==="0"?" start":" end"));
+  var i=document.createElement("input");i.type="time";var v=data.times[m.k][+j];
+  i.value=(v>=600?"":"0")+Math.floor(v/60)+":"+(v%60<10?"0":"")+v%60;ti[m.k+j]=i;d.appendChild(l);d.appendChild(i);tg.appendChild(d)})});
+ p.appendChild(tg);
+ var save=el("button","act","💾 Save for everyone");save.style.marginTop="16px";
+ save.onclick=function(){
+  var days=JSON.parse(JSON.stringify(data.days));
+  var a=days[DAYS[sel]]||["","",""];a[0]=ta.b.value.trim();a[1]=ta.l.value.trim();a[2]=ta.d.value.trim();days[DAYS[sel]]=a;
+  var times={};
+  MEALS.forEach(function(m){var f=function(v,d){var q=(v||"").split(":");return q.length===2&&!isNaN(q[0])?(+q[0])*60+(+q[1]):d};
+   var s=f(ti[m.k+"0"].value,data.times[m.k][0]),e=f(ti[m.k+"1"].value,data.times[m.k][1]);times[m.k]=e>s?[s,e]:data.times[m.k]});
+  if(!docRef){toast("Cannot save right now");return}
+  docRef.set({days:days,times:times,updated:Date.now()}).then(function(){data={days:days,times:times};toast("Menu updated ✓");build();tick()}).catch(function(){toast("Save failed – owner only")})};
+ p.appendChild(save);w.appendChild(p)}
+
+build();tick();setInterval(tick,1000);
+
+(async function(){
+ try{
+  if(!window.claude||!claude.use)return;
+  var user=await claude.use("user");
+  isOwner=user?((await user.isOwner())||false):false;
+  var db=await claude.use("db");
+  if(db){docRef=db.doc("mess/menu");
+   docRef.onSnapshot(function(s){
+    if(s.exists){var d=s.data();if(d&&d.days&&d.times){data={days:d.days,times:d.times};build();tick();return}}
+    build();tick()},function(){});
+  }
+  build();tick();
+ }catch(e){console.error(e)}
+})();
+</script>
+</body>
+</html>
